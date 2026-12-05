@@ -3,6 +3,8 @@
 **Swiggy NutriCircle AI** transforms campus food ordering from a solitary search into a nutrition-safe, privacy-preserving social ecosystem uniting **Nutrition AI**, **Circle Match AI**, **Real-Time Group Ordering**, **CampusFest AI**, **Split-Conformal Demand Forecasting**, and **Reward AI**.
 
 > **Honesty & Safety Notice:** Dietary, allergen, cross-contact, budget, and human-confirmation rules are **100% deterministic code invariants** enforced before any ML model or LLM executes. All menu/demand datasets in this repository are explicitly labeled **synthetic** (`synthetic_campus_catalog_v2`, `synthetic_campus_demand_v1`), and Swiggy integration runs in explicit `sandbox_fallback` mode unless live MCP credentials are configured.
+>
+> **Live Vercel Prototype:** [https://swiggy-students-prototype.vercel.app/](https://swiggy-students-prototype.vercel.app/)
 
 ---
 
@@ -10,32 +12,40 @@
 
 ```mermaid
 flowchart TB
-    UI["React 18 + TypeScript + Tailwind PWA (frontend_react/dist)"]
-    API["FastAPI + Security Middleware (1 MiB Cap • CSP/XSS Headers • JWT Argon2id)"]
-    WS["CircleConnectionManager (WebSockets + Redis Pub/Sub Fan-out)"]
-    DB[("PostgreSQL 16 (Prod/Docker) / SQLite (Local Dev)")]
-    REDIS[("Redis 7 (Revocation • Daily AI Quota • Pub/Sub)")]
+    UI["React 18 + TypeScript + Tailwind PWA"]
+    API["FastAPI Backend + Security Middleware"]
+    WS["CircleConnectionManager - WebSockets and Pub/Sub"]
+    DB[("PostgreSQL 16 or SQLite")]
+    REDIS[("Redis 7 - Revocation, Quota, Pub/Sub")]
 
-    subgraph Agents["Multi-Agent Layer (Zero LLM Paths to Payment or Verification)"]
+    subgraph Agents["Multi-Agent Layer"]
         ORCH["NutriCircleOrchestrator"]
-        NUTR["NutritionAgent (Stage-1 Hard Filter + Stage-2 TF-IDF/Macro)"]
-        MATCH["CircleMatchAgent (PublicMatchProfile Only • Campus Isolation + KMeans)"]
-        GROUP["GroupOrderAgent (Zero-Drift Split • Explicit Confirmation Gate)"]
-        FEST["CampusFestAgent (Proposed-Only Extraction • Organizer Verify)"]
-        FC["DemandForecastAgent (ExtraTrees + OOF Conformal 80% Intervals)"]
-        REW["RewardAgent (Append-Only Idempotent Points + Campus Leaderboard)"]
+        NUTR["NutritionAgent - Stage-1 Filter and TF-IDF"]
+        MATCH["CircleMatchAgent - PublicProfile and KMeans"]
+        GROUP["GroupOrderAgent - Fair Split and Confirm Gate"]
+        FEST["CampusFestAgent - Proposed Events and Forecast"]
+        FC["DemandForecastAgent - ExtraTrees and Conformal 80%"]
+        REW["RewardAgent - Append-Only Points and Leaderboard"]
     end
 
-    LLM["StructuredLLMClient (Gemini 2.5 Flash • 60s Circuit Breaker • Fallback)"]
-    MCP["SwiggyMCPClient (sandbox_fallback Default / live_http Ready)"]
+    LLM["StructuredLLMClient - Gemini 2.5 Flash or Fallback"]
+    MCP["SwiggyMCPClient - Sandbox or Live HTTP"]
 
     UI <-->|REST| API
     UI <-->|WebSocket| WS
-    API --> Agents
+    API --> ORCH
+    ORCH --> NUTR
+    ORCH --> MATCH
+    ORCH --> GROUP
+    ORCH --> FEST
+    ORCH --> FC
+    ORCH --> REW
     WS <--> REDIS
     API --> DB
     API --> REDIS
-    ORCH & NUTR & FEST --> LLM
+    ORCH --> LLM
+    NUTR --> LLM
+    FEST --> LLM
     GROUP --> MCP
 ```
 
@@ -66,7 +76,7 @@ flowchart TB
 | Auth, RBAC, Security Middleware & Group Split Arithmetic | **REAL** (Argon2id + JWT JTI revocation + 1 MiB body limit + CSP) | Production mode locks down `/demo/*` (`403`) & rejects weak secrets. |
 | WebSocket Circle Chat & Polls | **REAL** (FastAPI WebSockets + `redis.asyncio` Pub/Sub) | Gracefully falls back to local fan-out when Redis is offline. |
 | Campus Menu (227 dishes), 16 Circles, 9 Personas, 6 Events | **SYNTHETIC** (`synthetic_campus_catalog_v2`) | Marked `is_synthetic=True` and `"Synthetic Campus Data"` UI badge. |
-| Demand Forecasting History (`4,152` rows) | **SYNTHETIC** (`synthetic_campus_demand_v1`) | Explicitly documented in API `data_limitations` and [MODEL_CARD.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/MODEL_CARD.md). |
+| Demand Forecasting History (`4,152` rows) | **SYNTHETIC** (`synthetic_campus_demand_v1`) | Explicitly documented in API `data_limitations` and [MODEL_CARD.md](docs/MODEL_CARD.md). |
 | Swiggy Food Search & Order Dispatch | **SANDBOX** (`SWIGGY_MCP_MODE=sandbox_fallback`) | Header shows `Swiggy MCP (SANDBOX)`; live HTTP client + `504` tests ready when credentials arrive. |
 | Gemini Structured Routing / Polish | **AUTO / FALLBACK** (`AI_MODE=auto`) | Deterministic schema fallback when `GEMINI_API_KEY` is unset or rate-limited (`429`). |
 
@@ -84,12 +94,12 @@ flowchart TB
 
 ## Screenshots (React 18 + Stitch Theme — Headless Edge Verified)
 
-- Desktop Dashboard (`01_dashboard_desktop.png`): [docs/screens/01_dashboard_desktop.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/01_dashboard_desktop.png)
-- Nutrition AI Hard Peanut Filter (`02_nutrition_excluded.png`): [docs/screens/02_nutrition_excluded.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/02_nutrition_excluded.png)
-- Circles Multi-User WebSocket Room (`03_circles_ws_chat_user_b.png`): [docs/screens/03_circles_ws_chat_user_b.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/03_circles_ws_chat_user_b.png)
-- Group Order Confirmation & Confetti (`04_group_order_celebration.png`): [docs/screens/04_group_order_celebration.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/04_group_order_celebration.png)
-- CampusFest Multi-Campus Discovery (`05_campusfest.png`): [docs/screens/05_campusfest.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/05_campusfest.png)
-- Mobile Responsive Layout (`06_mobile_dashboard.png`): [docs/screens/06_mobile_dashboard.png](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/screens/06_mobile_dashboard.png)
+- Desktop Dashboard (`01_dashboard_desktop.png`): [docs/screens/01_dashboard_desktop.png](docs/screens/01_dashboard_desktop.png)
+- Nutrition AI Hard Peanut Filter (`02_nutrition_excluded.png`): [docs/screens/02_nutrition_excluded.png](docs/screens/02_nutrition_excluded.png)
+- Circles Multi-User WebSocket Room (`03_circles_ws_chat_user_b.png`): [docs/screens/03_circles_ws_chat_user_b.png](docs/screens/03_circles_ws_chat_user_b.png)
+- Group Order Confirmation & Confetti (`04_group_order_celebration.png`): [docs/screens/04_group_order_celebration.png](docs/screens/04_group_order_celebration.png)
+- CampusFest Multi-Campus Discovery (`05_campusfest.png`): [docs/screens/05_campusfest.png](docs/screens/05_campusfest.png)
+- Mobile Responsive Layout (`06_mobile_dashboard.png`): [docs/screens/06_mobile_dashboard.png](docs/screens/06_mobile_dashboard.png)
 
 ---
 
@@ -115,17 +125,17 @@ docker compose up -d --build
 ```
 
 ### Environment Variables Reference (`.env.example`)
-See [`.env.example`](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/.env.example) and [`docs/DEPLOY.md`](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/DEPLOY.md) for `DATABASE_URL`, `TEST_DATABASE_URL`, `REDIS_URL`, `JWT_SECRET_KEY`, `ENVIRONMENT`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_MODE`, `SWIGGY_MCP_MODE`, `SWIGGY_MCP_ENDPOINT`, and `CORS_ORIGINS`.
+See [`.env.example`](.env.example) and [`docs/DEPLOY.md`](docs/DEPLOY.md) for `DATABASE_URL`, `TEST_DATABASE_URL`, `REDIS_URL`, `JWT_SECRET_KEY`, `ENVIRONMENT`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_MODE`, `SWIGGY_MCP_MODE`, `SWIGGY_MCP_ENDPOINT`, and `CORS_ORIGINS`.
 
 ---
 
 ## Documentation Index
 
-- Architecture & Data Boundaries: [docs/ARCHITECTURE.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/ARCHITECTURE.md)
-- ML Model Card & Benchmarks: [docs/MODEL_CARD.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/MODEL_CARD.md)
-- AI Guardrails & Prompt Injection Defense: [docs/AI_SAFETY.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/AI_SAFETY.md)
-- Swiggy MCP Contract & Resilience: [docs/SWIGGY_MCP.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/SWIGGY_MCP.md)
-- Deployment & Production Hardening: [docs/DEPLOY.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/DEPLOY.md)
-- Live 5-Min Demo Script & Backup Plan: [docs/DEMO_SCRIPT.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/DEMO_SCRIPT.md) • [docs/BACKUP_PLAN.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/BACKUP_PLAN.md)
-- Pitch Storyboard & Judge Q&A (25+ questions): [docs/PITCH_DECK.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/PITCH_DECK.md) • [docs/JUDGE_QA.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/JUDGE_QA.md)
-- Engineering Decisions & Build Progress: [docs/DECISIONS.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/DECISIONS.md) • [docs/PROGRESS.md](file:///C:/Users/Niranjan/Downloads/swiggy%20hackathon/docs/PROGRESS.md)
+- Architecture & Data Boundaries: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- ML Model Card & Benchmarks: [docs/MODEL_CARD.md](docs/MODEL_CARD.md)
+- AI Guardrails & Prompt Injection Defense: [docs/AI_SAFETY.md](docs/AI_SAFETY.md)
+- Swiggy MCP Contract & Resilience: [docs/SWIGGY_MCP.md](docs/SWIGGY_MCP.md)
+- Deployment & Production Hardening: [docs/DEPLOY.md](docs/DEPLOY.md)
+- Live 5-Min Demo Script & Backup Plan: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) • [docs/BACKUP_PLAN.md](docs/BACKUP_PLAN.md)
+- Pitch Storyboard & Judge Q&A (25+ questions): [docs/PITCH_DECK.md](docs/PITCH_DECK.md) • [docs/JUDGE_QA.md](docs/JUDGE_QA.md)
+- Engineering Decisions & Build Progress: [docs/DECISIONS.md](docs/DECISIONS.md) • [docs/PROGRESS.md](docs/PROGRESS.md)

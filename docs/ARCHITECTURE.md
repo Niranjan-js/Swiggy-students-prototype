@@ -8,32 +8,40 @@ Swiggy NutriCircle AI is a **safety-first, hybrid AI campus food & social-commer
 
 ```mermaid
 flowchart TB
-    UI["React 18 + TypeScript + Tailwind PWA<br/>(frontend_react/dist • Stitch Palette)"]
-    API["FastAPI Backend + Security Middleware<br/>(1 MiB Body Cap • CSP/XSS Headers • JWT + Argon2id)"]
-    WS["CircleConnectionManager<br/>(WebSockets + Redis Pub/Sub Fan-out)"]
-    DB[("PostgreSQL 16 (Prod/Docker)<br/>or SQLite (Local Dev)<br/>JSONB Variant Columns")]
-    REDIS[("Redis 7<br/>Token Revocation • Daily AI Quota • Pub/Sub")]
+    UI["React 18 + TypeScript + Tailwind PWA"]
+    API["FastAPI Backend + Security Middleware"]
+    WS["CircleConnectionManager - WebSockets and Pub/Sub"]
+    DB[("PostgreSQL 16 or SQLite")]
+    REDIS[("Redis 7 - Revocation, Quota, Pub/Sub")]
 
-    subgraph Agents["Multi-Agent Orchestration Layer (Zero LLM Paths to Payment/Verify)"]
-        ORCH["NutriCircleOrchestrator<br/>(Injection Guard -> Deterministic -> Gemini Router -> Merge)"]
-        NUTR["NutritionAgent<br/>(Stage-1 Hard Filter + Stage-2 TF-IDF/Macro + Feedback)"]
-        MATCH["CircleMatchAgent<br/>(PublicMatchProfile Only • Campus Isolation + KMeans)"]
-        GROUP["GroupOrderAgent<br/>(Zero-Drift Split • Explicit Confirmation Gate)"]
-        FEST["CampusFestAgent<br/>(Proposed-Only AI Extraction • OrganizerRBAC Verify)"]
-        FC["DemandForecastAgent<br/>(Causal Lags • ExtraTrees • OOF Conformal 80%)"]
-        REW["RewardAgent<br/>(Append-Only Idempotent Points + Campus Leaderboard)"]
+    subgraph Agents["Multi-Agent Layer"]
+        ORCH["NutriCircleOrchestrator"]
+        NUTR["NutritionAgent - Stage-1 Filter and TF-IDF"]
+        MATCH["CircleMatchAgent - PublicProfile and KMeans"]
+        GROUP["GroupOrderAgent - Fair Split and Confirm Gate"]
+        FEST["CampusFestAgent - Proposed Events and Forecast"]
+        FC["DemandForecastAgent - ExtraTrees and Conformal 80%"]
+        REW["RewardAgent - Append-Only Points and Leaderboard"]
     end
 
-    LLM["StructuredLLMClient<br/>(Gemini 2.5 Flash • Schema Enforce • Retry • 60s Circuit Breaker)"]
-    MCP["SwiggyMCPClient<br/>(sandbox_fallback Default / live_http Ready)"]
+    LLM["StructuredLLMClient - Gemini 2.5 Flash or Fallback"]
+    MCP["SwiggyMCPClient - Sandbox or Live HTTP"]
 
-    UI <-->|HTTPS REST| API
-    UI <-->|WSS Real-Time Chat & Polls| WS
-    API --> Agents
+    UI <-->|REST| API
+    UI <-->|WebSocket| WS
+    API --> ORCH
+    ORCH --> NUTR
+    ORCH --> MATCH
+    ORCH --> GROUP
+    ORCH --> FEST
+    ORCH --> FC
+    ORCH --> REW
     WS <--> REDIS
     API --> DB
     API --> REDIS
-    ORCH & NUTR & FEST --> LLM
+    ORCH --> LLM
+    NUTR --> LLM
+    FEST --> LLM
     GROUP --> MCP
 ```
 
