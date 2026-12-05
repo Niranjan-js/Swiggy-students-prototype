@@ -20,15 +20,15 @@ flowchart TB
         MATCH["CircleMatchAgent - PublicProfile and KMeans"]
         GROUP["GroupOrderAgent - Fair Split and Confirm Gate"]
         FEST["CampusFestAgent - Proposed Events and Forecast"]
-        FC["DemandForecastAgent - ExtraTrees and Conformal 80%"]
+        FC["DemandForecastAgent - ExtraTrees and Conformal Bands"]
         REW["RewardAgent - Append-Only Points and Leaderboard"]
     end
 
     LLM["StructuredLLMClient - Gemini 2.5 Flash or Fallback"]
     MCP["SwiggyMCPClient - Sandbox or Live HTTP"]
 
-    UI <-->|REST| API
-    UI <-->|WebSocket| WS
+    UI -->|HTTPS REST| API
+    UI <--> WS
     API --> ORCH
     ORCH --> NUTR
     ORCH --> MATCH
