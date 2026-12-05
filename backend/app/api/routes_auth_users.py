@@ -79,7 +79,13 @@ def register(payload: RegisterRequest, request: Request, db: Session = Depends(g
     db.commit()
     db.refresh(user)
 
-    token = create_access_token(user.id, user.role)
+    token = create_access_token(
+        user.id,
+        user.role,
+        email=user.email,
+        full_name=user.full_name,
+        campus=user.campus,
+    )
     return TokenResponse(access_token=token, user_id=user.id, role=user.role, full_name=user.full_name)
 
 
@@ -107,7 +113,13 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is deactivated")
 
-    token = create_access_token(user.id, user.role)
+    token = create_access_token(
+        user.id,
+        user.role,
+        email=user.email,
+        full_name=user.full_name,
+        campus=user.campus,
+    )
     return TokenResponse(access_token=token, user_id=user.id, role=user.role, full_name=user.full_name)
 
 
@@ -139,7 +151,13 @@ def refresh_token(
 ):
     user, payload = auth_ctx
     revoke_token_payload(payload, db)
-    new_token = create_access_token(user.id, user.role)
+    new_token = create_access_token(
+        user.id,
+        user.role,
+        email=user.email,
+        full_name=user.full_name,
+        campus=user.campus,
+    )
     return TokenResponse(access_token=new_token, user_id=user.id, role=user.role, full_name=user.full_name)
 
 

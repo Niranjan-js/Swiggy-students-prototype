@@ -20,9 +20,16 @@ from backend.app.api.routes_auth_users import router as auth_users_router
 from backend.app.api.routes_nutrition_circles import router as nutrition_circles_router
 from backend.app.api.routes_orders_events_ml import router as orders_events_ml_router
 from backend.app.config import get_settings
+from backend.app.database.demo_seed import ensure_demo_seeded
 from backend.app.database.migrations import run_schema_migrations
 from backend.app.database.seed import seed_database
-from backend.app.database.session import Base, SessionLocal, engine
+from backend.app.database.session import (
+    Base,
+    SessionLocal,
+    engine,
+    mark_runtime_initialized,
+    register_runtime_init_hook,
+)
 from backend.app.models.entities import DietaryPreference, NutritionProfile, User, UserProfile
 from backend.app.security.auth import hash_password
 from backend.app.services.cache_pubsub import shared_cache_store
@@ -56,8 +63,8 @@ def _bootstrap_admin_if_configured(db) -> None:
             db.commit()
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+def _run_startup_init() -> None:
+    """Create tables, run idempotent migrations, seed catalog, and ensure Vercel demo state."""
     settings.validate_runtime_security()
     Base.metadata.create_all(bind=engine)
     applied_migrations = run_schema_migrations(engine)
@@ -65,10 +72,21 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         seed_info = seed_database(db, include_demand_history=not fast_startup)
+        if os.getenv("VERCEL") == "1" and settings.app_env.lower() != "production" and "PYTEST_CURRENT_TEST" not in os.environ:
+            ensure_demo_seeded(db)
         _bootstrap_admin_if_configured(db)
+        mark_runtime_initialized()
         logger.info("Startup complete | migrations=%s | seed=%s", applied_migrations, seed_info)
     finally:
         db.close()
+
+
+register_runtime_init_hook(_run_startup_init)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _run_startup_init()
     await ws_manager.start()
     try:
         yield

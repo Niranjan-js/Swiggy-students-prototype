@@ -56,8 +56,8 @@ export function App() {
   }, []);
 
   const refreshWorkspace = useCallback(async () => {
-    const [me, recRes, cirRes, goRes, dirRes, evRes, rewRes, lbRes, clbRes, evalRes] = await Promise.all([
-      api.getMe(),
+    const me = await api.getMe();
+    const [recRes, cirRes, goRes, dirRes, evRes, rewRes, lbRes, clbRes, evalRes] = await Promise.all([
       api.recommendFood({ top_k: 9 }),
       api.getCircles(),
       api.listGroupOrders(),
@@ -164,9 +164,13 @@ export function App() {
           }
         }
         if (h?.environment !== "production") {
-          const boot = await api.bootstrapDemo();
-          setStoredToken(boot.access_token);
-          await refreshWorkspace();
+          try {
+            const boot = await api.bootstrapDemo();
+            setStoredToken(boot.access_token);
+            await refreshWorkspace();
+          } catch {
+            setStoredToken(null);
+          }
         }
       } finally {
         setLoading(false);
