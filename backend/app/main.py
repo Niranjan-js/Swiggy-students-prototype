@@ -94,6 +94,14 @@ async def lifespan(_app: FastAPI):
         await ws_manager.stop()
 
 
+_NO_CACHE_HTML_HEADERS = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+    "Pragma": "no-cache",
+    "CDN-Cache-Control": "no-store",
+    "Vercel-CDN-Cache-Control": "no-store",
+}
+
+
 def create_app() -> FastAPI:
     app = FastAPI(
         title="Swiggy NutriCircle AI API",
@@ -185,7 +193,7 @@ def create_app() -> FastAPI:
 
         @app.get("/", include_in_schema=False)
         def serve_frontend():
-            return FileResponse(str(FRONTEND_DIST_DIR / "index.html"))
+            return FileResponse(str(FRONTEND_DIST_DIR / "index.html"), headers=_NO_CACHE_HTML_HEADERS)
 
         @app.get("/manifest.webmanifest", include_in_schema=False)
         def serve_manifest():
@@ -199,7 +207,7 @@ def create_app() -> FastAPI:
 
         @app.get("/", include_in_schema=False)
         def serve_frontend():
-            return FileResponse(str(FRONTEND_DIR / "index.html"))
+            return FileResponse(str(FRONTEND_DIR / "index.html"), headers=_NO_CACHE_HTML_HEADERS)
 
         @app.get("/favicon.ico", include_in_schema=False)
         def serve_favicon():

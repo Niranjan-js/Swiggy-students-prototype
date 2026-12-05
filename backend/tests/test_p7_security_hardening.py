@@ -14,6 +14,9 @@ def test_security_headers_and_body_size_cap(client):
     assert health.headers.get("x-content-type-options") == "nosniff"
     assert health.headers.get("x-frame-options") == "DENY"
     assert "default-src 'self'" in (health.headers.get("content-security-policy") or "")
+    home = client.get("/")
+    assert home.status_code == 200
+    assert "no-store" in (home.headers.get("cache-control") or "")
 
     # Request claiming Content-Length > 1 MiB must be rejected with 413
     oversized = client.post(
