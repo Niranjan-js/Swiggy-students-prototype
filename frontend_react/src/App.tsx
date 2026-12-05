@@ -186,10 +186,16 @@ export function App() {
     if (welcomeNotice) notify(welcomeNotice);
   };
 
-  const handleLogout = async () => {
-    await api.logout();
+  const handleLogout = () => {
+    const token = getStoredToken();
     setStoredToken(null);
     setUser(null);
+    if (token) {
+      void fetch("/auth/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => null);
+    }
   };
 
   const handleSwitchPersona = async (email: string) => {

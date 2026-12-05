@@ -477,11 +477,13 @@ export const NutritionView: React.FC<NutritionViewProps> = ({
         {mealPlan && Array.isArray(mealPlan.meals) ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
             {mealPlan.meals.map((m, idx) => {
-              const rec = m.recommended_dish as Record<string, unknown> | null;
-              const isHighlight = String(m.slot).toLowerCase() === "lunch" || idx === 1;
+              const slotLabel = String(m.meal_slot || m.slot || `meal_${idx + 1}`);
+              const nested = m.recommended_dish as Record<string, unknown> | null | undefined;
+              const rec = nested || (m.name ? m : null);
+              const isHighlight = slotLabel.toLowerCase() === "lunch" || idx === 1;
               return (
                 <div
-                  key={String(m.slot)}
+                  key={slotLabel}
                   className={`rounded-md p-gutter-md flex flex-col gap-gutter-xs border ${
                     isHighlight ? "bg-primary-soft border-primary" : "bg-surface-container-low border-outline-variant"
                   }`}
@@ -491,14 +493,14 @@ export const NutritionView: React.FC<NutritionViewProps> = ({
                       isHighlight ? "text-on-primary-soft" : "text-on-surface-variant"
                     }`}
                   >
-                    {String(m.slot)} {isHighlight ? "(Recommended)" : ""}
+                    {slotLabel} {isHighlight ? "(Recommended)" : ""}
                   </span>
                   <p className="font-title text-title-md text-on-surface">
                     {rec ? String(rec.name) : "No safe option under current slot budget"}
                   </p>
                   {rec && (
                     <p className="font-mono text-mono-sm text-primary tabular-nums">
-                      ₹{String(rec.price_inr)} • {String(rec.protein_g)}g protein • {String(rec.calories)} kcal
+                      ₹{String(rec.price_inr)} • {String(rec.protein_g)}g protein • {String(rec.calories ?? "—")} kcal
                     </p>
                   )}
                 </div>
