@@ -2,11 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "fluid": true,
   "framework": "fastapi",
-  "buildCommand": "npm --prefix frontend_react ci && npm --prefix frontend_react run build",
+  "buildCommand": "npm --prefix frontend_react ci && npm --prefix frontend_react run build && node -e \"if(process.env.VERCEL)require('fs').rmSync('frontend_react/node_modules',{recursive:true,force:true})\"",
   "functions": {
     "backend/app/main.py": {
       "maxDuration": 60,
-      "excludeFiles": "{backend/tests/**,ml/artifacts/*.joblib,docs/**,frontend/**,frontend_react/node_modules/**,frontend_react/src/**,scripts/**,docker/**,nutricircle.db}"
+      "excludeFiles": "{backend/tests/**,ml/artifacts/*.joblib,ml/evaluation/**,docs/**,frontend/**,frontend_react/node_modules/**,frontend_react/src/**,frontend_react/tsconfig.tsbuildinfo,scripts/**,docker/**,nutricircle.db}"
     }
   }
 }
