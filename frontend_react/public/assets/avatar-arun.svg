@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Student Campus Profile Avatar">
+  <defs>
+    <linearGradient id="avBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E9F4E7"/>
+      <stop offset="55%" stop-color="#D4E8D2"/>
+      <stop offset="100%" stop-color="#FFEDE6"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#006030"/>
+      <stop offset="100%" stop-color="#1B7A43"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#E9B890"/>
+      <stop offset="100%" stop-color="#C6895E"/>
+    </radialGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#avBg)"/>
+  <circle cx="188" cy="54" r="32" fill="#FE7119" opacity="0.16"/>
+  <!-- Shoulders / Emerald Campus Hoodie -->
+  <path d="M40 240 C48 180 78 156 120 156 C162 156 192 180 200 240 Z" fill="url(#hoodie)"/>
+  <path d="M88 164 Q120 192 152 164" stroke="#E9F4E7" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M104 176 L104 218 M136 176 L136 218" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Neck -->
+  <rect x="104" y="132" width="32" height="32" rx="12" fill="#BF8057"/>
+  <!-- Head & Hair -->
+  <circle cx="120" cy="96" r="42" fill="url(#skin)"/>
+  <path d="M76 92 C74 52 104 38 128 42 C156 44 166 64 162 94 C156 76 142 66 122 68 C100 70 86 76 76 92 Z" fill="#1D1A18"/>
+  <!-- Friendly Eyes & Smile -->
+  <circle cx="104" cy="96" r="3.6" fill="#1B1C1A"/><circle cx="136" cy="96" r="3.6" fill="#1B1C1A"/>
+  <path d="M106 112 Q120 124 134 112" stroke="#7A3E24" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <circle cx="190" cy="190" r="20" fill="#FE7119" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M182 190 L188 196 L199 183" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

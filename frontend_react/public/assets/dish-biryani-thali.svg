@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Saffron Veg Biryani and Balanced Indian Thali">
+  <defs>
+    <linearGradient id="tbl1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE7DA"/>
+      <stop offset="55%" stop-color="#E5D9C6"/>
+      <stop offset="100%" stop-color="#D7C7B0"/>
+    </linearGradient>
+    <radialGradient id="thaliSteel" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F2EFEA"/>
+      <stop offset="100%" stop-color="#D3CCC2"/>
+    </radialGradient>
+    <radialGradient id="riceBase" cx="42%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFF2C2"/>
+      <stop offset="55%" stop-color="#F3C56B"/>
+      <stop offset="100%" stop-color="#C88227"/>
+    </radialGradient>
+    <radialGradient id="dalCurry" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F6A23C"/>
+      <stop offset="65%" stop-color="#D15D16"/>
+      <stop offset="100%" stop-color="#8C2F06"/>
+    </radialGradient>
+    <radialGradient id="palakCurry" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#3C9A5F"/>
+      <stop offset="70%" stop-color="#1A6A3B"/>
+      <stop offset="100%" stop-color="#0B4221"/>
+    </radialGradient>
+    <radialGradient id="rotiTone" cx="45%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#F6DFB0"/>
+      <stop offset="75%" stop-color="#D9A867"/>
+      <stop offset="100%" stop-color="#AD7433"/>
+    </radialGradient>
+    <filter id="drop1" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#2E1E0F" flood-opacity="0.22"/>
+    </filter>
+    <filter id="softSh" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2E1E0F" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#tbl1)"/>
+  <ellipse cx="690" cy="70" rx="180" ry="120" fill="#FFFDF8" opacity="0.55"/>
+  <!-- Linen napkin -->
+  <path d="M22 310 L170 250 L235 450 L15 450 Z" fill="#FBF9F5" opacity="0.88"/>
+  <path d="M580 0 L800 0 L800 185 Q690 120 580 0 Z" fill="#E9F4E7" opacity="0.55"/>
+  <!-- Main Thali Platter -->
+  <ellipse cx="395" cy="230" rx="255" ry="165" fill="url(#thaliSteel)" stroke="#B6AEA3" stroke-width="4" filter="url(#drop1)"/>
+  <ellipse cx="395" cy="228" rx="236" ry="148" fill="#FAF7F2" stroke="#DCD5CA" stroke-width="2"/>
+  <!-- Biryani / Pulao Mound -->
+  <ellipse cx="315" cy="252" rx="108" ry="82" fill="url(#riceBase)" filter="url(#softSh)"/>
+  <g fill="#FFF9E2" opacity="0.92">
+    <ellipse cx="275" cy="235" rx="7" ry="2.4" transform="rotate(-24 275 235)"/>
+    <ellipse cx="302" cy="224" rx="7" ry="2.4" transform="rotate(18 302 224)"/>
+    <ellipse cx="330" cy="232" rx="7" ry="2.4" transform="rotate(-40 330 232)"/>
+    <ellipse cx="290" cy="256" rx="7" ry="2.4" transform="rotate(32 290 256)"/>
+    <ellipse cx="348" cy="254" rx="7" ry="2.4" transform="rotate(-14 348 254)"/>
+    <ellipse cx="316" cy="274" rx="7" ry="2.4" transform="rotate(24 316 274)"/>
+    <ellipse cx="268" cy="264" rx="7" ry="2.4" transform="rotate(-35 268 264)"/>
+    <ellipse cx="362" cy="272" rx="7" ry="2.4" transform="rotate(12 362 272)"/>
+    <ellipse cx="328" cy="248" rx="7" ry="2.4" transform="rotate(42 328 248)"/>
+    <ellipse cx="295" cy="285" rx="7" ry="2.4" transform="rotate(-20 295 285)"/>
+  </g>
+  <!-- Saffron & caramelized onion strands + peas -->
+  <path d="M278 246 Q292 239 304 248 M322 260 Q338 252 346 264 M284 268 Q296 274 308 265" stroke="#9B3807" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="312" cy="238" r="5" fill="#2A8445"/><circle cx="288" cy="250" r="5" fill="#2A8445"/><circle cx="342" cy="244" r="5" fill="#2A8445"/>
+  <!-- Mint garnish leaf cluster -->
+  <path d="M312 222 C300 202 325 196 328 218 Z" fill="#1C7C43"/><path d="M316 222 C332 206 346 218 326 228 Z" fill="#2CA15B"/>
+  <!-- 3 Katori Curry Bowls -->
+  <!-- Dal Tadka -->
+  <circle cx="285" cy="142" r="46" fill="#FFFFFF" stroke="#BDB6AB" stroke-width="3" filter="url(#softSh)"/>
+  <circle cx="285" cy="142" r="39" fill="url(#dalCurry)"/>
+  <path d="M266 136 Q285 124 303 139" stroke="#FFD67E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="292" cy="142" r="3.5" fill="#8C1D13"/><circle cx="276" cy="148" r="3" fill="#2CA15B"/>
+  <!-- Palak / Chana -->
+  <circle cx="395" cy="128" r="46" fill="#FFFFFF" stroke="#BDB6AB" stroke-width="3" filter="url(#softSh)"/>
+  <circle cx="395" cy="128" r="39" fill="url(#palakCurry)"/>
+  <rect x="379" y="116" width="14" height="12" rx="3" fill="#FFF7DF" transform="rotate(-12 379 116)"/>
+  <rect x="398" y="124" width="15" height="12" rx="3" fill="#FFF7DF" transform="rotate(18 398 124)"/>
+  <path d="M378 134 Q395 144 410 132" stroke="#FFF9EE" stroke-width="2" fill="none" opacity="0.8"/>
+  <!-- Cucumber Raita Bowl -->
+  <circle cx="502" cy="148" r="44" fill="#FFFFFF" stroke="#BDB6AB" stroke-width="3" filter="url(#softSh)"/>
+  <circle cx="502" cy="148" r="37" fill="#FAF8F2"/>
+  <circle cx="492" cy="142" r="5" fill="#2A8445"/><circle cx="512" cy="154" r="5" fill="#2A8445"/><circle cx="506" cy="138" r="2.2" fill="#B8331B"/><circle cx="496" cy="156" r="2.2" fill="#B8331B"/>
+  <!-- Two Soft Phulkas -->
+  <circle cx="492" cy="248" r="58" fill="url(#rotiTone)" filter="url(#softSh)"/>
+  <circle cx="512" cy="264" r="58" fill="url(#rotiTone)" filter="url(#softSh)"/>
+  <ellipse cx="496" cy="252" rx="14" ry="8" fill="#6F4119" opacity="0.35"/><ellipse cx="528" cy="272" rx="18" ry="10" fill="#6F4119" opacity="0.32"/><ellipse cx="486" cy="278" rx="11" ry="7" fill="#6F4119" opacity="0.28"/>
+  <!-- Lime wedge & green chili -->
+  <path d="M408 310 A24 24 0 0 1 446 310 Z" fill="#82C93B" stroke="#2D7824" stroke-width="2"/>
+  <!-- Steel spoon on right -->
+  <ellipse cx="705" cy="185" rx="22" ry="34" fill="#E3DFD9" stroke="#B6B0A8" stroke-width="2" filter="url(#softSh)"/>
+  <rect x="700" y="218" width="10" height="145" rx="5" fill="#DED9D2" stroke="#B6B0A8" stroke-width="1.5"/>
+</svg>

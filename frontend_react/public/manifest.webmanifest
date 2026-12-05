@@ -1,0 +1,16 @@
+{
+  "name": "Swiggy NutriCircle AI",
+  "short_name": "NutriCircle AI",
+  "description": "Nutrition-aware campus food discovery, private community matching, group ordering, and event food intelligence.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF9F6",
+  "theme_color": "#006030",
+  "icons": [
+    {
+      "src": "/assets/avatar-arun.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

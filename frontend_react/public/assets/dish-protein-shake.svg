@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Chilled Cold Brew Protein Shake and Yogurt Berry Parfait">
+  <defs>
+    <linearGradient id="tbl4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F4EF"/>
+      <stop offset="100%" stop-color="#E6ECE6"/>
+    </linearGradient>
+    <linearGradient id="shakeLiquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A512D"/>
+      <stop offset="55%" stop-color="#5B3017"/>
+      <stop offset="100%" stop-color="#3C1E0E"/>
+    </linearGradient>
+    <radialGradient id="yogurtBowl" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#F1ECE4"/>
+      <stop offset="100%" stop-color="#CEC8BE"/>
+    </radialGradient>
+    <filter id="drop4" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1812" flood-opacity="0.22"/>
+    </filter>
+    <filter id="glassSh" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E1812" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#tbl4)"/>
+  <!-- Marble veins -->
+  <path d="M0 130 Q260 110 490 230 T800 190 M150 450 Q380 280 710 340" stroke="#DDDAD2" stroke-width="2" fill="none" opacity="0.65"/>
+  <!-- Frosted Protein Shake Glass -->
+  <path d="M205 110 L335 110 L314 358 Q310 378 270 378 Q230 378 226 358 Z" fill="#FFFFFF" stroke="#B7C4B9" stroke-width="3" filter="url(#drop4)"/>
+  <path d="M214 148 L326 148 L307 352 Q304 368 270 368 Q236 368 233 352 Z" fill="url(#shakeLiquid)"/>
+  <!-- Milk / Foam swirl layer -->
+  <path d="M214 148 Q270 165 326 148 L324 176 Q270 190 216 176 Z" fill="#F4EDE2" opacity="0.92"/>
+  <!-- Ice cubes + straw -->
+  <rect x="240" y="138" width="24" height="20" rx="5" fill="#FFFFFF" opacity="0.72" transform="rotate(-14 240 138)"/>
+  <rect x="275" y="142" width="22" height="19" rx="5" fill="#FFFFFF" opacity="0.7" transform="rotate(18 275 142)"/>
+  <path d="M286 148 L334 42" stroke="#FE7119" stroke-width="10" stroke-linecap="round"/>
+  <!-- Parfait Ceramic Bowl on Right -->
+  <circle cx="525" cy="252" r="142" fill="url(#yogurtBowl)" stroke="#C1BBB1" stroke-width="4" filter="url(#drop4)"/>
+  <circle cx="525" cy="248" r="122" fill="#FFFDF9"/>
+  <!-- Creamy Greek Yogurt Base -->
+  <circle cx="525" cy="248" r="110" fill="#FAF6EE"/>
+  <!-- Mango cubes -->
+  <g fill="#F8AD28" filter="url(#glassSh)">
+    <rect x="446" y="218" width="28" height="24" rx="6" transform="rotate(-14 446 218)"/>
+    <rect x="478" y="198" width="28" height="24" rx="6" transform="rotate(10 478 198)"/>
+    <rect x="462" y="252" width="26" height="22" rx="6" transform="rotate(20 462 252)"/>
+  </g>
+  <!-- Toasted Granola & Oats cluster -->
+  <g fill="#B6722E">
+    <ellipse cx="566" cy="204" rx="14" ry="8" transform="rotate(-22 566 204)"/>
+    <ellipse cx="585" cy="228" rx="15" ry="9" transform="rotate(15 585 228)"/>
+    <ellipse cx="556" cy="242" rx="14" ry="8" transform="rotate(40 556 242)"/>
+    <ellipse cx="580" cy="264" rx="13" ry="8" transform="rotate(-15 580 264)"/>
+  </g>
+  <!-- Pomegranate & Blueberries & Pumpkin Seeds -->
+  <g fill="#A81E2E">
+    <circle cx="512" cy="290" r="7"/><circle cx="528" cy="278" r="6.5"/><circle cx="540" cy="298" r="7"/><circle cx="496" cy="274" r="6"/><circle cx="526" cy="312" r="6"/>
+  </g>
+  <g fill="#2A7B45">
+    <ellipse cx="528" cy="212" rx="8" ry="4" transform="rotate(-30 528 212)"/><ellipse cx="508" cy="238" rx="8" ry="4" transform="rotate(20 508 238)"/><ellipse cx="544" cy="266" rx="8" ry="4" transform="rotate(-10 544 266)"/>
+  </g>
+  <path d="M518 242 C504 222 530 218 534 238 Z" fill="#1C7C43"/><path d="M524 242 C540 226 552 240 532 248 Z" fill="#2FA660"/>
+</svg>

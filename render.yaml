@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: swiggy-nutricircle-ai
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_MODE
+        value: auto
+      - key: SWIGGY_MCP_MODE
+        value: sandbox_fallback
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: '["https://swiggy-nutricircle-ai.onrender.com"]'

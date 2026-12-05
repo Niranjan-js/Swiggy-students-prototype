@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Crispy Golden Millet Dosa and Paneer Kathi Platter">
+  <defs>
+    <linearGradient id="tbl3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7EFE4"/>
+      <stop offset="100%" stop-color="#E7DDD0"/>
+    </linearGradient>
+    <linearGradient id="dosaCrepe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5C96B"/>
+      <stop offset="50%" stop-color="#DF922F"/>
+      <stop offset="100%" stop-color="#B96414"/>
+    </linearGradient>
+    <linearGradient id="bananaLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#278B4C"/>
+      <stop offset="100%" stop-color="#135A2E"/>
+    </linearGradient>
+    <filter id="drop3" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#281C11" flood-opacity="0.22"/>
+    </filter>
+    <filter id="dosaSh" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#281C11" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#tbl3)"/>
+  <!-- Platter -->
+  <rect x="90" y="65" width="620" height="320" rx="150" fill="#FFFFFF" stroke="#C5BEB4" stroke-width="4" filter="url(#drop3)"/>
+  <rect x="108" y="81" width="584" height="288" rx="138" fill="#FAF8F4" stroke="#E0D8CC" stroke-width="2"/>
+  <!-- Banana Leaf Base -->
+  <path d="M160 155 Q380 95 575 155 Q625 225 565 308 Q365 352 165 292 Q125 225 160 155 Z" fill="url(#bananaLeaf)"/>
+  <path d="M160 225 Q375 215 582 225" stroke="#47B56E" stroke-width="3" fill="none" opacity="0.6"/>
+  <!-- Crispy Rolled Millet Dosa Cone/Cylinder -->
+  <path d="M190 250 L490 148 Q518 205 510 272 L222 292 Q180 282 190 250 Z" fill="url(#dosaCrepe)" filter="url(#dosaSh)"/>
+  <path d="M210 264 L488 188 M225 278 L496 226 M260 240 L470 165" stroke="#9B4D08" stroke-width="2.5" opacity="0.45"/>
+  <!-- Potato / Paneer Masala peeking out right end -->
+  <ellipse cx="498" cy="212" rx="22" ry="38" fill="#632909"/>
+  <circle cx="502" cy="204" r="14" fill="#F2B830"/><circle cx="508" cy="222" r="12" fill="#E38A1E"/><circle cx="496" cy="226" r="8" fill="#1C7C43"/>
+  <!-- Three Katoris: Sambar, Green Mint Chutney, Coconut Chutney -->
+  <circle cx="242" cy="136" r="42" fill="#FFFFFF" stroke="#BEB7AC" stroke-width="2.5" filter="url(#dosaSh)"/>
+  <circle cx="242" cy="136" r="35" fill="#C94513"/>
+  <circle cx="234" cy="128" r="5" fill="#F2A93B"/><circle cx="250" cy="144" r="4" fill="#1C7C43"/>
+  <circle cx="348" cy="126" r="38" fill="#FFFFFF" stroke="#BEB7AC" stroke-width="2.5" filter="url(#dosaSh)"/>
+  <circle cx="348" cy="126" r="31" fill="#F4F2EB"/>
+  <circle cx="348" cy="126" r="4" fill="#3B2314"/><circle cx="340" cy="120" r="2.5" fill="#C94513"/>
+  <circle cx="445" cy="132" r="38" fill="#FFFFFF" stroke="#BEB7AC" stroke-width="2.5" filter="url(#dosaSh)"/>
+  <circle cx="445" cy="132" r="31" fill="#2A8A49"/>
+  <circle cx="436" cy="128" r="3" fill="#B6E689"/><circle cx="452" cy="136" r="3" fill="#B6E689"/>
+  <!-- Idli / Vada accent on bottom -->
+  <circle cx="265" cy="318" r="28" fill="#F7F5EF" stroke="#D8D2C6" stroke-width="2" filter="url(#dosaSh)"/>
+  <circle cx="332" cy="322" r="26" fill="#D58628" stroke="#9B5610" stroke-width="2" filter="url(#dosaSh)"/>
+  <circle cx="332" cy="322" r="8" fill="#196A38"/>
+</svg>

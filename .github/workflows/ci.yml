@@ -1,0 +1,91 @@
+name: NutriCircle AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-and-frontend:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nutricircle
+          POSTGRES_PASSWORD: nutricircle_ci_password
+          POSTGRES_DB: nutricircle_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U nutricircle -d nutricircle_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      PYTHONPATH: .
+      TEST_DATABASE_URL: postgresql+psycopg://nutricircle:nutricircle_ci_password@localhost:5432/nutricircle_test
+      REDIS_URL: redis://localhost:6379/0
+      ENVIRONMENT: test
+      AI_MODE: fallback
+      SWIGGY_MCP_MODE: sandbox_fallback
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt ruff pytest
+
+      - name: Lint Python with Ruff
+        run: ruff check backend ml
+
+      - name: Set up Node 22 & Build React Frontend
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          cd frontend_react
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Generate ML evaluation artifact
+        run: python -m ml.evaluation.run_evaluation
+
+      - name: Run full pytest suite against PostgreSQL & Redis
+        run: python -m pytest -v
+
+      - name: Install Playwright & run headless golden-path E2E
+        run: |
+          cd scripts/e2e
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium
+          cd ../..
+          uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          E2E_BASE_URL=http://127.0.0.1:8000 node scripts/e2e/golden_path.mjs

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "framework": "fastapi",
+  "buildCommand": "npm --prefix frontend_react ci && npm --prefix frontend_react run build",
+  "functions": {
+    "backend/app/main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{backend/tests/**,ml/artifacts/*.joblib,docs/**,frontend/**,frontend_react/node_modules/**,frontend_react/src/**,scripts/**,docker/**,nutricircle.db}"
+    }
+  }
+}

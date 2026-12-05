@@ -1,0 +1,64 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nutricircle_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nutricircle}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nutricircle}
+      POSTGRES_DB: ${POSTGRES_DB:-nutricircle}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nutricircle} -d ${POSTGRES_DB:-nutricircle}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: nutricircle_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: nutricircle_backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      APP_ENV: ${APP_ENV:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nutricircle}:${POSTGRES_PASSWORD:-nutricircle}@postgres:5432/${POSTGRES_DB:-nutricircle}
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-64-chars-minimum-unique-secret-value}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_TIMEOUT_S: ${GEMINI_TIMEOUT_S:-8}
+      GEMINI_MAX_RETRIES: ${GEMINI_MAX_RETRIES:-2}
+      AI_MODE: ${AI_MODE:-auto}
+      AI_DAILY_QUOTA_PER_USER: ${AI_DAILY_QUOTA_PER_USER:-50}
+      SWIGGY_MCP_MODE: ${SWIGGY_MCP_MODE:-sandbox_fallback}
+      SWIGGY_MCP_ENDPOINT: ${SWIGGY_MCP_ENDPOINT:-}
+      SWIGGY_MCP_ACCESS_TOKEN: ${SWIGGY_MCP_ACCESS_TOKEN:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Roasted Tofu and Soya Grain Protein Bowl">
+  <defs>
+    <linearGradient id="tbl2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3EE"/>
+      <stop offset="100%" stop-color="#E4EBE2"/>
+    </linearGradient>
+    <radialGradient id="ceramicBowl" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#ECEBE6"/>
+      <stop offset="100%" stop-color="#C6C9C1"/>
+    </radialGradient>
+    <radialGradient id="quinoaBase" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#EAD8AF"/>
+      <stop offset="100%" stop-color="#BA9D69"/>
+    </radialGradient>
+    <filter id="drop2" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E281F" flood-opacity="0.2"/>
+    </filter>
+    <filter id="chunkSh" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#22170C" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#tbl2)"/>
+  <circle cx="110" cy="85" r="78" fill="#FFFFFF" opacity="0.45"/>
+  <!-- Small dipping bowl (Soy Herb Dressing) -->
+  <circle cx="640" cy="110" r="52" fill="#FFFFFF" stroke="#BECABD" stroke-width="3" filter="url(#drop2)"/>
+  <circle cx="640" cy="110" r="41" fill="#3B2314"/>
+  <circle cx="628" cy="102" r="2.2" fill="#F8E7BA"/><circle cx="646" cy="118" r="2.2" fill="#F8E7BA"/><circle cx="652" cy="100" r="2" fill="#82C93B"/>
+  <!-- Main Bowl -->
+  <circle cx="385" cy="230" r="176" fill="url(#ceramicBowl)" stroke="#B7C2B6" stroke-width="4" filter="url(#drop2)"/>
+  <circle cx="385" cy="226" r="154" fill="#F9F7F1" stroke="#DCE2D9" stroke-width="2"/>
+  <!-- Herb Quinoa / Brown Rice quadrant -->
+  <path d="M235 225 A150 150 0 0 0 430 370 L395 230 Z" fill="url(#quinoaBase)"/>
+  <!-- Fresh Greens & Edamame / Broccoli quadrant -->
+  <path d="M242 200 A150 150 0 0 1 430 85 L395 220 Z" fill="#E3F1DF"/>
+  <g fill="#1F7A44" filter="url(#chunkSh)">
+    <circle cx="315" cy="150" r="20"/><circle cx="345" cy="135" r="22"/><circle cx="290" cy="172" r="18"/><circle cx="372" cy="148" r="17"/>
+  </g>
+  <g fill="#73BE4F">
+    <ellipse cx="288" cy="272" rx="9" ry="6" transform="rotate(-15 288 272)"/><ellipse cx="312" cy="296" rx="9" ry="6" transform="rotate(24 312 296)"/>
+    <ellipse cx="346" cy="316" rx="9" ry="6" transform="rotate(-30 346 316)"/><ellipse cx="268" cy="245" rx="9" ry="6" transform="rotate(12 268 245)"/>
+  </g>
+  <!-- Spiced Roasted Paneer/Tofu & Soya Cubes with Char Marks -->
+  <g filter="url(#chunkSh)">
+    <rect x="385" y="182" width="44" height="38" rx="7" fill="#F7D08A" stroke="#BA6F1D" stroke-width="2.5" transform="rotate(-10 407 201)"/>
+    <rect x="435" y="195" width="42" height="38" rx="7" fill="#F9DB9E" stroke="#C57720" stroke-width="2.5" transform="rotate(14 456 214)"/>
+    <rect x="405" y="232" width="44" height="40" rx="7" fill="#F5C97B" stroke="#B56819" stroke-width="2.5" transform="rotate(6 427 252)"/>
+    <rect x="355" y="216" width="40" height="36" rx="7" fill="#FADFA6" stroke="#BA6F1D" stroke-width="2.5" transform="rotate(-18 375 234)"/>
+    <circle cx="468" cy="264" r="16" fill="#AE5D22"/><circle cx="494" cy="238" r="15" fill="#9A4E1A"/><circle cx="445" cy="292" r="15" fill="#B86425"/><circle cx="480" cy="292" r="14" fill="#9A4E1A"/>
+  </g>
+  <!-- Cherry Tomato halves & red bell pepper -->
+  <circle cx="456" cy="142" r="15" fill="#D93D26" filter="url(#chunkSh)"/><circle cx="456" cy="142" r="10" fill="#F2674A"/>
+  <circle cx="495" cy="172" r="14" fill="#D93D26" filter="url(#chunkSh)"/><circle cx="495" cy="172" r="9" fill="#F2674A"/>
+  <!-- Avocado slices -->
+  <path d="M350 286 Q395 270 432 325 Q395 340 350 286 Z" fill="#90C744" stroke="#3B7A28" stroke-width="2.5"/>
+  <path d="M366 300 Q405 288 438 338 Q402 350 366 300 Z" fill="#A6DA5B" stroke="#3B7A28" stroke-width="2"/>
+  <!-- Sesame seeds & fresh coriander -->
+  <path d="M398 205 L418 200 M446 218 L466 214 M418 250 L438 248" stroke="#6E330B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="385" cy="212" r="3" fill="#FFFDF7"/><circle cx="412" cy="278" r="3" fill="#FFFDF7"/><circle cx="448" cy="240" r="3" fill="#FFFDF7"/>
+  <!-- Wooden chopsticks on side -->
+  <rect x="615" y="210" width="9" height="215" rx="4" fill="#9A683B" transform="rotate(14 615 210)" filter="url(#chunkSh)"/>
+  <rect x="638" y="214" width="9" height="215" rx="4" fill="#82532B" transform="rotate(11 638 214)" filter="url(#chunkSh)"/>
+</svg>

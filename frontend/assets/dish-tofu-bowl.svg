@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F3F0"/>
+      <stop offset="100%" stop-color="#E9F4E7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" rx="18" fill="url(#g2)"/>
+  <ellipse cx="300" cy="185" rx="155" ry="110" fill="#FFFFFF" stroke="#BECABD" stroke-width="4"/>
+  <ellipse cx="300" cy="180" rx="125" ry="84" fill="#FBF9F6"/>
+  <circle cx="275" cy="180" r="46" fill="#E8D19A"/>
+  <rect x="242" y="142" width="32" height="28" rx="6" fill="#FCE9C5" stroke="#C58833" stroke-width="3"/>
+  <rect x="285" y="138" width="32" height="28" rx="6" fill="#FCE9C5" stroke="#C58833" stroke-width="3"/>
+  <circle cx="345" cy="182" r="28" fill="#1B7A43"/>
+  <circle cx="328" cy="212" r="14" fill="#63B34B"/>
+  <circle cx="235" cy="205" r="12" fill="#A04100"/>
+  <rect x="24" y="22" width="150" height="34" rx="17" fill="#1B7A43"/>
+  <text x="99" y="44" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Plant Protein Pick</text>
+</svg>

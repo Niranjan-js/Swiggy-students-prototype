@@ -1,0 +1,9 @@
+{
+  "name": "nutricircle-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless browser golden-path verification using local Microsoft Edge",
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

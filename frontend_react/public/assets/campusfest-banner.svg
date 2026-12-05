@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#006030"/>
+      <stop offset="60%" stop-color="#1B7A43"/>
+      <stop offset="100%" stop-color="#FE7119"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <circle cx="590" cy="95" r="55" fill="#FFEDE6" opacity="0.22"/>
+  <rect x="55" y="185" width="180" height="150" rx="14" fill="#FFFFFF"/>
+  <path d="M45 185 L145 125 L245 185 Z" fill="#FE7119"/>
+  <rect x="85" y="235" width="120" height="65" rx="8" fill="#E9F4E7"/>
+  <rect x="275" y="165" width="190" height="170" rx="14" fill="#FFFFFF"/>
+  <path d="M265 165 L370 105 L475 165 Z" fill="#A04100"/>
+  <rect x="305" y="220" width="130" height="75" rx="8" fill="#FFEDE6"/>
+  <rect x="500" y="195" width="165" height="140" rx="14" fill="#FFFFFF"/>
+  <path d="M490 195 L582 140 L675 195 Z" fill="#FE7119"/>
+  <rect x="0" y="335" width="720" height="85" fill="#FBF9F6"/>
+  <text x="360" y="384" font-family="sans-serif" font-size="22" font-weight="700" fill="#006030" text-anchor="middle">Spectrum Cultural Fest • 14 Food Stalls</text>
+</svg>
